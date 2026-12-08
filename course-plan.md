@@ -24,6 +24,8 @@ I propose the tangent readings, not you, and only at an office hour where you've
 
 Keep a single notebook of derivations. Most of the exercises are derivations, and that notebook is what you'll retell from at the end of each unit.
 
+Every exercise in the plan is one of two kinds, and is labelled as such. A **problem** has a precise statement, well-defined objects and an answer you can check, and its parts are numbered when there are several. An **open question** is an idea to mull over, with no single answer expected; most of them are for the Sunday discussion. Nothing in between belongs here: if an exercise reads as a short question whose meaning or answer is unclear, flag it and it gets rewritten as one or the other.
+
 ## The weeks
 
 Every unit has the same shape: a question for each week, a history note, an electronics capstone, a review office hour, and an oral or written retelling at the end. The dates below assume nothing slips. Each missed week that isn't made up moves everything after it by a week, and the plan is re-dated when that happens.

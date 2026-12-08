@@ -14,7 +14,19 @@ What counts as a thermodynamic system, and what is work?
 
 Read Fermi's Introduction and chapter I, which covers "The state of a system and its transformations" and "Ideal or perfect gases."
 
-For the exercise, show that the work ∮p dV around a cycle depends on the path, while the state variables don't. Then treat a capacitor as a thermodynamic system, with the work V dQ in place of −p dV, and write down its "equation of state."
+**Problem 1 (work is not a state function).** Fermi takes the state of a fluid to be a point of the (V, p) plane, and writes the work done *by* the system along a path γ as L(γ) = ∫_γ p dV. A state variable such as the internal energy U or the temperature T is a function on that plane, so ∫_γ dU = U(B) − U(A) for every path γ from A to B, and ∮ dU = 0 around every loop.
+
+1. Let A = (V₁, p₁) and B = (V₂, p₂). Compute L along the path that goes from A at constant pressure to (V₂, p₁) and then at constant volume to B, and along the path that goes first at constant volume to (V₁, p₂) and then at constant pressure to B. Show that the answers are p₁(V₂ − V₁) and p₂(V₂ − V₁).
+2. Conclude that no function W(V, p) satisfies dW = p dV. Equivalently, show that d(p dV) = dp ∧ dV ≠ 0, so the 1-form p dV is not even closed. Use Green's theorem to show that L(γ) around a simple loop is the signed area the loop encloses.
+3. Fermi's first law reads dU = δQ − δL, with dU exact. Show that the heat form δQ = dU + p dV is not exact either.
+
+The third part sets up Fermi's chapter IV, where 1/T turns out to be an integrating factor for δQ, and the function it produces is the entropy.
+
+**Problem 2 (a capacitor as a thermodynamic system).** Take a capacitor whose state is given by its charge Q and temperature T, with the equation of state V = Q/C(T), where C(T) depends on temperature through the dielectric. The work done by the capacitor on the outside circuit is dL = −V dQ, which plays the role of p dV for a gas.
+
+1. Compute the work done *on* the capacitor in charging it from 0 to Q₀ at fixed temperature, and show that it is Q₀²/2C(T).
+2. Run the capacitor around this cycle: charge it from 0 to Q₀ at temperature T₁, heat it to T₂ at fixed charge Q₀, discharge it to 0 at T₂, and cool it back to T₁ at zero charge. Show that the net work done by the capacitor is L = (Q₀²/2)(1/C(T₂) − 1/C(T₁)), and that this is the signed area of the cycle in the (Q, V) plane.
+3. Say for which sign of dC/dT the cycle does net work on the outside circuit when T₂ > T₁.
 
 ## Office hour 0: Sunday, December 6, at 9 AM
 
