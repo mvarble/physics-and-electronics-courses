@@ -31,7 +31,7 @@ Every week has the same rhythm (times are Pacific):
 
 These dates assume nothing slips; a missed week that isn't made up moves everything after it.
 
-The full week-by-week plan is in [`course-plan.md`](course-plan.md).
+Each week has its own page in its unit's `weeks/` folder, with the week's question, its history, every reading session and the Sunday office hour. [`course-plan.md`](course-plan.md) is the index that links every week, along with the book editions and the optional tangent readings.
 
 ## Books
 
@@ -53,7 +53,7 @@ Two free readings in Unit 4 come from outside the books: Beenakker and Schönenb
 
 ```
 README.md                                 this file
-course-plan.md                            the full week-by-week plan
+course-plan.md                            the index of weekly pages, editions and tangents
 LICENSE
 unit-1-thermodynamics/
 unit-2-classical-mechanics/
@@ -68,7 +68,8 @@ Every unit folder has the same shape:
 
 ```
 unit-N-<subject>/
-  README.md        the unit's dates, books, capstone, and what counts as owning it
+  README.md        the unit's dates, books, capstone, what counts as owning it, and its weeks
+  weeks/           one page per week, named by its start date: question, history, sessions, office hour
   notes/           my derivations, exercises and written retelling
   office-hours/    one file per Sunday office hour: quiz, my answers, record
 ```
@@ -84,7 +85,7 @@ Everything goes on `main`; there are no branches or pull requests.
 
 - **I push** my notes and exercise work into the current unit's `notes/` folder, ideally before the Sunday office hour so Claude can read them first.
 - **Claude commits** the quiz for each office hour and a short record after it into `office-hours/`, along with any new course material.
-- **The plan** lives in `course-plan.md`. When it changes, Claude commits the change here and links the committed version in our chat.
+- **The plan** lives in the weekly pages, one per week in each unit's `weeks/` folder, with `course-plan.md` as their index. When it changes, Claude commits the change here and links the committed version in our chat.
 
 Pull before starting a session, since either side may have pushed.
 
