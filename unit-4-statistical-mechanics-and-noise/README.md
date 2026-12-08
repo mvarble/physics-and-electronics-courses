@@ -4,9 +4,9 @@ Unit 4 runs from Monday, May 10 to Sunday, July 25, 2027.
 
 It is read in Reif, *Fundamentals of Statistical and Thermal Physics*, plus two free readings: Beenakker and Schönenberger, "Quantum Shot Noise", and Riley, NIST SP 1065.
 
-Its capstone is the noise lecture in [`noise-lecture.md`](noise-lecture.md), which covers Johnson–Nyquist noise and kT/C, fluctuation–dissipation, shot noise and full counting statistics, 1/f noise, and the Allan variance of my own IMU data.
+Its capstone is the noise lecture in [`noise-lecture.md`](noise-lecture.md), which covers Johnson–Nyquist noise and $kT/C$, fluctuation–dissipation, shot noise and full counting statistics, $1/f$ noise, and the Allan variance of my own IMU data.
 
-The unit counts as owned when I can derive the canonical distribution, equipartition, Planck's law, 4kTR, kT/C, 2qI, the binomial Fano factor, McWhorter's 1/f and the Allan slopes from a blank page, and place each in its history and on a datasheet.
+The unit counts as owned when I can derive the canonical distribution, equipartition, Planck's law, $4kTR$, $kT/C$, $2qI$, the binomial Fano factor, McWhorter's $1/f$ and the Allan slopes from a blank page, and place each in its history and on a datasheet.
 
 The first six weeks are statistical mechanics proper, given week by week and split into sessions at the Unit 3 oral. The last five weeks are the noise lecture, rebuilt session by session from what I then know. The lecture's quantum pieces (transmission probabilities and tunneling times) are taken as given here and derived in Unit 5. Reif is cited by chapter number and section title, because its section numbers couldn't be checked against a reliable source. Chapter 15 derives the Langevin equation, fluctuation–dissipation, Wiener–Khintchine and Nyquist's theorem in the language of the noise lecture.
 

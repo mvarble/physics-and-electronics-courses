@@ -23,9 +23,9 @@ Every week has the same rhythm (times are Pacific):
 ### Schedule
 
 1. **Thermodynamics** (Fermi): Thu Dec 3 to Sun Dec 20, 2026. Capstone: Nyquist's argument that resistor noise can't depend on the material, and a battery's voltage as a free-energy difference.
-2. **Classical mechanics** (Landau and Lifshitz): Mon Dec 21, 2026 to Sun Jan 31, 2027. Capstone: the LC circuit as a Hamiltonian system, resonance and Q, and the Legendre bridge to large deviations.
-3. **Electromagnetism** (Griffiths ED): Mon Feb 1 to Sun May 9, 2027. Capstones: capacitors and inductors from their fields, lumped circuits as a limit of Maxwell's equations, impedance, transmission lines and 50 Ω, antennas.
-4. **Statistical mechanics and noise** (Reif): Mon May 10 to Sun Jul 25, 2027. Capstone: the noise lecture, from 4kTR to the Allan variance of my own IMU.
+2. **Classical mechanics** (Landau and Lifshitz): Mon Dec 21, 2026 to Sun Jan 31, 2027. Capstone: the LC circuit as a Hamiltonian system, resonance and $Q$, and the Legendre bridge to large deviations.
+3. **Electromagnetism** (Griffiths ED): Mon Feb 1 to Sun May 9, 2027. Capstones: capacitors and inductors from their fields, lumped circuits as a limit of Maxwell's equations, impedance, transmission lines and $50\,\Omega$, antennas.
+4. **Statistical mechanics and noise** (Reif): Mon May 10 to Sun Jul 25, 2027. Capstone: the noise lecture, from $4kTR$ to the Allan variance of my own IMU.
 5. **Quantum mechanics** (Baggott and Griffiths QM): Mon Jul 26 to Sun Sep 26, 2027. Capstone: tunneling, band structure and the diode.
 6. **Later topics:** from Mon Sep 27, 2027: semiconductors and the transistor, then optionally two-level systems and atomic clocks, and entropy and the cost of computing.
 

@@ -4,9 +4,9 @@ Unit 3 runs from Monday, February 1 to Sunday, May 9, 2027.
 
 It is read in Griffiths, *Introduction to Electrodynamics*, 3rd edition (1999).
 
-Its electronics capstones are the capacitor and the inductor from their fields, lumped circuits as the slow, small limit of Maxwell's equations, impedance, transmission lines and why cables are 50 Ω, and radiation and antennas.
+Its electronics capstones are the capacitor and the inductor from their fields, lumped circuits as the slow, small limit of Maxwell's equations, impedance, transmission lines and why cables are $50\ \Omega$, and radiation and antennas.
 
-The unit counts as owned when I can derive ½CV², Faraday's law, the wave equation, the telegrapher's equations and 50 Ω, and the Larmor formula from a blank page.
+The unit counts as owned when I can derive $\tfrac12 CV^2$, Faraday's law, the wave equation, the telegrapher's equations and $50\ \Omega$, and the Larmor formula from a blank page.
 
 This unit reads Griffiths cover to cover, minus the parts of chapter 1 already familiar from mathematics. It is the longest unit, fourteen weeks at about one section a session, which is brisk for Griffiths, so expect to use the make-up days. The plan gives each week's sections and its key exercise, and each week will be split into four sessions at the Unit 2 oral, so that the split reflects what I found hard. Section numbers are checked against a 3rd-edition contents list, which stops at sections, so subsections are named by topic. No problem numbers are cited, because no 3rd-edition problem list was found.
 

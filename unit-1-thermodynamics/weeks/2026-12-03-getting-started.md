@@ -14,19 +14,19 @@ What counts as a thermodynamic system, and what is work?
 
 Read Fermi's Introduction and chapter I, which covers "The state of a system and its transformations" and "Ideal or perfect gases."
 
-**Problem 1 (work is not a state function).** Fermi takes the state of a fluid to be a point of the (V, p) plane, and writes the work done *by* the system along a path γ as L(γ) = ∫_γ p dV. A state variable such as the internal energy U or the temperature T is a function on that plane, so ∫_γ dU = U(B) − U(A) for every path γ from A to B, and ∮ dU = 0 around every loop.
+**Problem 1 (work is not a state function).** Fermi takes the state of a fluid to be a point of the $(V, p)$ plane, and writes the work done *by* the system along a path $\gamma$ as $L(\gamma) = \int_\gamma p \, \mathrm{d}V$. A state variable such as the internal energy $U$ or the temperature $T$ is a function on that plane, so $\int_\gamma \mathrm{d}U = U(B) - U(A)$ for every path $\gamma$ from $A$ to $B$, and $\oint \mathrm{d}U = 0$ around every loop.
 
-1. Let A = (V₁, p₁) and B = (V₂, p₂). Compute L along the path that goes from A at constant pressure to (V₂, p₁) and then at constant volume to B, and along the path that goes first at constant volume to (V₁, p₂) and then at constant pressure to B. Show that the answers are p₁(V₂ − V₁) and p₂(V₂ − V₁).
-2. Conclude that no function W(V, p) satisfies dW = p dV. Equivalently, show that d(p dV) = dp ∧ dV ≠ 0, so the 1-form p dV is not even closed. Use Green's theorem to show that L(γ) around a simple loop is the signed area the loop encloses.
-3. Fermi's first law reads dU = δQ − δL, with dU exact. Show that the heat form δQ = dU + p dV is not exact either.
+1. Let $A = (V_1, p_1)$ and $B = (V_2, p_2)$. Compute $L$ along the path that goes from $A$ at constant pressure to $(V_2, p_1)$ and then at constant volume to $B$, and along the path that goes first at constant volume to $(V_1, p_2)$ and then at constant pressure to $B$. Show that the answers are $p_1(V_2 - V_1)$ and $p_2(V_2 - V_1)$.
+2. Conclude that no function $W(V, p)$ satisfies $\mathrm{d}W = p \, \mathrm{d}V$. Equivalently, show that $\mathrm{d}(p \, \mathrm{d}V) = \mathrm{d}p \wedge \mathrm{d}V \ne 0$, so the 1-form $p \, \mathrm{d}V$ is not even closed. Use Green's theorem to show that $L(\gamma)$ around a simple loop is the signed area the loop encloses.
+3. Fermi's first law reads $\mathrm{d}U = \delta Q - \delta L$, with $\mathrm{d}U$ exact. Show that the heat form $\delta Q = \mathrm{d}U + p \, \mathrm{d}V$ is not exact either.
 
-The third part sets up Fermi's chapter IV, where 1/T turns out to be an integrating factor for δQ, and the function it produces is the entropy.
+The third part sets up Fermi's chapter IV, where $1/T$ turns out to be an integrating factor for $\delta Q$, and the function it produces is the entropy.
 
-**Problem 2 (a capacitor as a thermodynamic system).** Take a capacitor whose state is given by its charge Q and temperature T, with the equation of state V = Q/C(T), where C(T) depends on temperature through the dielectric. The work done by the capacitor on the outside circuit is dL = −V dQ, which plays the role of p dV for a gas.
+**Problem 2 (a capacitor as a thermodynamic system).** Take a capacitor whose state is given by its charge $Q$ and temperature $T$, with the equation of state $V = Q/C(T)$, where $C(T)$ depends on temperature through the dielectric. The work done by the capacitor on the outside circuit is $\mathrm{d}L = -V \, \mathrm{d}Q$, which plays the role of $p \, \mathrm{d}V$ for a gas.
 
-1. Compute the work done *on* the capacitor in charging it from 0 to Q₀ at fixed temperature, and show that it is Q₀²/2C(T).
-2. Run the capacitor around this cycle: charge it from 0 to Q₀ at temperature T₁, heat it to T₂ at fixed charge Q₀, discharge it to 0 at T₂, and cool it back to T₁ at zero charge. Show that the net work done by the capacitor is L = (Q₀²/2)(1/C(T₂) − 1/C(T₁)), and that this is the signed area of the cycle in the (Q, V) plane.
-3. Say for which sign of dC/dT the cycle does net work on the outside circuit when T₂ > T₁.
+1. Compute the work done *on* the capacitor in charging it from 0 to $Q_0$ at fixed temperature, and show that it is $Q_0^2/2C(T)$.
+2. Run the capacitor around this cycle: charge it from 0 to $Q_0$ at temperature $T_1$, heat it to $T_2$ at fixed charge $Q_0$, discharge it to 0 at $T_2$, and cool it back to $T_1$ at zero charge. Show that the net work done by the capacitor is $L = (Q_0^2/2)(1/C(T_2) - 1/C(T_1))$, and that this is the signed area of the cycle in the $(Q, V)$ plane.
+3. Say for which sign of $\mathrm{d}C/\mathrm{d}T$ the cycle does net work on the outside circuit when $T_2 > T_1$.
 
 ## Office hour 0: Sunday, December 6, at 9 AM
 
@@ -34,7 +34,7 @@ This first office hour walks through the course plan. It also includes a short d
 
 ## Where this shows up in electronics
 
-The capacitor exercise is the first time the course treats a circuit element as a thermodynamic system, with V dQ playing the role that −p dV plays for a gas. The rest of Unit 1 builds on that idea and ends at two electronics results: Nyquist's argument that a resistor's noise can't depend on its material, and a battery's voltage as a free-energy difference.
+The capacitor exercise is the first time the course treats a circuit element as a thermodynamic system, with $V \, \mathrm{d}Q$ playing the role that $-p \, \mathrm{d}V$ plays for a gas. The rest of Unit 1 builds on that idea and ends at two electronics results: Nyquist's argument that a resistor's noise can't depend on its material, and a battery's voltage as a free-energy difference.
 
 ## Where your work goes
 
