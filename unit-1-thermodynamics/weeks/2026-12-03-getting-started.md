@@ -38,4 +38,4 @@ The capacitor exercise is the first time the course treats a circuit element as 
 
 ## Where your work goes
 
-Your notes for the session go in [`../notes/`](../notes/), in a file named by date and topic, such as `2026-12-03-work-and-state.md`. The office hour's quiz, your answers and the record of the hour go in `../office-hours/2026-12-06.md`.
+Your notes for the session go in [`work/unit-1-thermodynamics/notes/`](../../work/unit-1-thermodynamics/notes/), in a file named by date and topic, such as `2026-12-03-work-and-state.md`, and your write-up of its exercises goes in `work/unit-1-thermodynamics/answers/`, in a file named by the session's date. The office hour's quiz, your answers and the raw record of the hour go in `work/unit-1-thermodynamics/office-hours/2026-12-06.md`. None of these files appear on the site. After the office hour, Claude writes what we worked out into this week's classroom section, `unit-1-thermodynamics/classroom/2026-12-03-getting-started.md`, and the site shows it beside this page.

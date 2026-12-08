@@ -26,6 +26,24 @@ Keep a single notebook of derivations. Most of the exercises are derivations, an
 
 Every exercise in the plan is one of two kinds, and is labelled as such. A **problem** has a precise statement, well-defined objects and an answer you can check, and its parts are numbered when there are several. An **open question** is an idea to mull over, with no single answer expected; most of them are for the Sunday discussion. Nothing in between belongs here: if an exercise reads as a short question whose meaning or answer is unclear, flag it and it gets rewritten as one or the other.
 
+## Classroom sections
+
+Each week gets a classroom section after its office hour, in the unit's `classroom/` folder, named exactly like the week's page. It is the story of what we worked out in the discussion, retold the way a professor revisits the textbook at the board, so that you can come back to it months later and follow it without the context of the hour. The raw record of the hour stays in `work/` and never appears on the site. When a later discussion changes the picture, I revise the earlier section rather than add a correction somewhere else.
+
+Every section is written the same way:
+
+1. **The question first.** It opens with the question the section answers, in a sentence or two.
+2. **Short paragraphs.** Each paragraph makes one point in two to four sentences. There are no walls of text.
+3. **Derivations a step at a time.** Each step of a derivation is its own display equation, and a sentence between steps says why the next step is taken. A step that is only algebra says so and is not dressed up.
+4. **A figure where it helps.** A diagram of the cycle, the circuit or the field goes in when a picture carries the idea faster than words.
+5. **A short close.** It ends with what was gained and where it leads, in a few sentences, often pointing at the electronics.
+
+A section also says plainly where you got something right in your notes or answers, and where the discussion corrected it, without quoting the hour itself.
+
+## How math is written
+
+Math is written in LaTeX, between single dollar signs inline and double dollar signs for a display, so that it renders on the site and on GitHub alike. A display can be numbered by writing `@tag(name)` inside it, and cited as `[](eq:name)`; the numbering shows on the site only.
+
 ## The weeks
 
 Every unit has the same shape: a question for each week, a history note, an electronics capstone, a review office hour, and an oral or written retelling at the end. The dates below assume nothing slips. Each missed week that isn't made up moves everything after it by a week, and the plan is re-dated when that happens.

@@ -6,7 +6,7 @@ This repository holds a self-study course I'm running with Claude: physics, with
 
 I've always been curious about physics, and especially about how randomness and stochastic processes emerge from its theories. My work and hobbies keep putting me in front of electronics whose behavior depends on that physics at a deeper level than I currently understand it. Noise is the obvious example: thermal, shot and flicker noise all show up on the datasheets I read, and each one is a different stochastic process with a different physical cause.
 
-I own good textbooks, but reading a textbook alone is slow and depends entirely on self-discipline. A course plan, a fixed schedule and a regular conversation with an LLM let me get back some of the pace and structure I had at university. This repository is where that course lives: the plan, the source material, my notes and the office-hour record.
+I own good textbooks, but reading a textbook alone is slow and depends entirely on self-discipline. A course plan, a fixed schedule and a regular conversation with an LLM let me get back some of the pace and structure I had at university. This repository is where that course lives: the plan, the source material, the classroom sections, my notes and the office-hour record.
 
 The goal is to know physics well enough that electronics feels intuitive, with the history alongside. The noise lecture is the model of what that means: to *own* a story like it, I should be able to retell its history, redo its mathematics, and point to where the physics appears on a circuit board or a datasheet, all without notes. It's the capstone of Unit 4, by which point I'll have every tool it needs. I already know probability and stochastic processes well, so the course spends its time on the physics and on the mathematics physicists use.
 
@@ -49,10 +49,27 @@ Bought for the course:
 
 Two free readings in Unit 4 come from outside the books: Beenakker and Schönenberger, "Quantum Shot Noise" (Physics Today, 2003), and Riley, *Handbook of Frequency Stability Analysis* (NIST SP 1065). Unit 6 will need one more book, on semiconductor devices.
 
+## The website
+
+The course reads best as a website, where the math is typeset with KaTeX. The site is built from the Markdown files in this repository, which stay the source of truth: every page on the site is one of these files, and its address mirrors the file's path. The site lives in `site/` and is built with SvelteKit and the `mesearch` packages.
+
+To read it on my own computer, I run these from `site/`:
+
+```sh
+pnpm install
+pnpm dev        # a live preview at http://localhost:5173, which updates as files change
+pnpm build      # the finished site, written to site/build
+pnpm preview    # serves the finished site locally
+```
+
+GitHub builds the site on every push to `main` and keeps the result as a workflow artifact, which only people with access to this repository can download. Nothing is published anywhere.
+
+Math in the course files is written in LaTeX between dollar signs, `$...$` inline and `$$...$$` for a display, so it renders both on the site and on GitHub. A display can be numbered with `@tag(name)` inside it and cited elsewhere as `[](eq:name)`; those two work on the site only. A page can define its own KaTeX macros in a `katex_macros` frontmatter field, on top of the shared ones such as `\rmd` and `\bbR`.
+
 ## Layout
 
 ```
-README.md                                 this file
+README.md                                 this file, and the site's home page
 course-plan.md                            the index of weekly pages, editions and tangents
 LICENSE
 unit-1-thermodynamics/
@@ -62,32 +79,50 @@ unit-4-statistical-mechanics-and-noise/
   noise-lecture.md                        the lecture this unit builds up to
 unit-5-quantum-mechanics/
 unit-6-later-topics/
+work/                                     my notes, answers and the office-hour records (not on the site)
+site/                                     the website's code
 ```
 
-Every unit folder has the same shape:
+Every unit folder has the same shape, and all of it appears on the site:
 
 ```
 unit-N-<subject>/
   README.md        the unit's dates, books, capstone, what counts as owning it, and its weeks
   weeks/           one page per week, named by its start date: question, history, sessions, office hour
-  notes/           my derivations, exercises and written retelling
-  office-hours/    one file per Sunday office hour: quiz, my answers, record
+  classroom/       the unit's classroom sections, one per week, named like the week they follow
+```
+
+My working files sit apart from the course, in `work/`, with one folder per unit:
+
+```
+work/unit-N-<subject>/
+  notes/           my notes from each session, and the unit's written retelling
+  answers/         my write-ups of each session's exercises
+  office-hours/    one file per Sunday office hour: quiz, my answers, the raw record
 ```
 
 File names sort by date:
 
-- **Notes:** one file per session, named by date and topic, such as `notes/2026-12-03-work-and-state.md`. Typed Markdown or scans of my paper notebook both belong here. The unit's written retelling goes in `notes/retelling.md`.
-- **Office hours:** one file per office hour, named by date, such as `office-hours/2026-12-06.md`. Claude adds the quiz at the start of the hour; I add my answers; Claude adds a short record afterwards (what came up, what I got wrong, what carries into the next week, and any tangent reading offered).
+- **Notes:** one file per session, named by date and topic, such as `work/unit-1-thermodynamics/notes/2026-12-03-work-and-state.md`. Typed Markdown or scans of my paper notebook both belong here. The unit's written retelling goes in `work/unit-N-<subject>/retelling.md`.
+- **Answers:** one file per session, named by its date, such as `work/unit-1-thermodynamics/answers/2026-12-07.md`.
+- **Office hours:** one file per office hour, named by date, such as `work/unit-1-thermodynamics/office-hours/2026-12-06.md`. Claude adds the quiz at the start of the hour; I add my answers; Claude adds a short record afterwards.
+- **Classroom sections:** one per week, named exactly like the week's page, such as `unit-1-thermodynamics/classroom/2026-12-07-week-1.md`. The site links each week to its section and back.
+
+## Classroom sections
+
+The office-hour records are raw and full of missing context, so they stay in `work/`, off the site. What we work out in each discussion goes instead into that week's classroom section, which revisits the week's material the way a professor revisits the textbook in lecture. Claude writes it after the office hour and revises it when a later discussion changes the picture. The way these sections are written is set out in [`course-plan.md`](course-plan.md#classroom-sections).
 
 ## How files move between me and Claude
 
-Everything goes on `main`; there are no branches or pull requests.
+Everything goes on `main`; there are no branches or pull requests. The weekly loop is:
 
-- **I push** my notes and exercise work into the current unit's `notes/` folder, ideally before the Sunday office hour so Claude can read them first.
-- **Claude commits** the quiz for each office hour and a short record after it into `office-hours/`, along with any new course material.
-- **The plan** lives in the weekly pages, one per week in each unit's `weeks/` folder, with `course-plan.md` as their index. When it changes, Claude commits the change here and links the committed version in our chat.
+1. I read the week's page on the site and do the reading, taking notes as I go.
+2. I work the session's exercises, which are on the same page.
+3. I push my notes and answers into the unit's folder in `work/`, ideally before the Sunday office hour so Claude can read them first.
+4. Claude reads them, and we discuss them at the office hour. Claude commits the quiz and the raw record of the hour into `work/`.
+5. Claude writes the week's classroom section from what we worked out, and commits it, with any change to the plan.
 
-Pull before starting a session, since either side may have pushed.
+When the plan changes, Claude commits the change here and links the committed version in our chat. Pull before starting a session, since either side may have pushed.
 
 ## Staying on target
 
