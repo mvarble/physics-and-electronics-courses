@@ -1,0 +1,38 @@
+# Builds the course website on every push to main, and keeps the built site as
+# a workflow artifact for 14 days. It publishes nothing: the artifact can only
+# be downloaded by people with access to this repository.
+name: Site
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: site
+        steps:
+            - uses: actions/checkout@v4
+            - uses: pnpm/action-setup@v4
+              with:
+                  package_json_file: site/package.json
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: pnpm
+                  cache-dependency-path: site/pnpm-lock.yaml
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm check
+            - run: pnpm build
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: site
+                  path: site/build
+                  retention-days: 14
