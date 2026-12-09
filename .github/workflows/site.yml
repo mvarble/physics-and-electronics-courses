@@ -1,6 +1,6 @@
-# Builds the course website on every push to main, and keeps the built site as
-# a workflow artifact for 14 days. It publishes nothing: the artifact can only
-# be downloaded by people with access to this repository.
+# Builds the course website and publishes it on GitHub Pages. Every push to
+# main checks and builds the site and deploys it; a pull request is only
+# checked and built.
 name: Site
 
 on:
@@ -12,12 +12,19 @@ on:
 permissions:
     contents: read
 
+concurrency:
+    group: pages
+    cancel-in-progress: false
+
 jobs:
     build:
         runs-on: ubuntu-latest
         defaults:
             run:
                 working-directory: site
+        env:
+            # The site is served from https://mvarble.github.io/physics-and-electronics-courses/.
+            BASE_PATH: /physics-and-electronics-courses
         steps:
             - uses: actions/checkout@v4
             - uses: pnpm/action-setup@v4
@@ -31,8 +38,20 @@ jobs:
             - run: pnpm install --frozen-lockfile
             - run: pnpm check
             - run: pnpm build
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-pages-artifact@v3
               with:
-                  name: site
                   path: site/build
-                  retention-days: 14
+
+    deploy:
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        needs: build
+        runs-on: ubuntu-latest
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - id: deployment
+              uses: actions/deploy-pages@v4

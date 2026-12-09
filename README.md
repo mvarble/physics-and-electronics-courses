@@ -62,7 +62,7 @@ pnpm build      # the finished site, written to site/build
 pnpm preview    # serves the finished site locally
 ```
 
-GitHub builds the site on every push to `main` and keeps the result as a workflow artifact, which only people with access to this repository can download. Nothing is published anywhere.
+The site is published at [mvarble.github.io/physics-and-electronics-courses](https://mvarble.github.io/physics-and-electronics-courses/). GitHub builds and deploys it on every push to `main`.
 
 Math in the course files is written in LaTeX between dollar signs, `$...$` inline and `$$...$$` for a display, so it renders both on the site and on GitHub. A display can be numbered with `@tag(name)` inside it and cited elsewhere as `[](eq:name)`; those two work on the site only. A page can define its own KaTeX macros in a `katex_macros` frontmatter field, on top of the shared ones such as `\rmd` and `\bbR`.
 

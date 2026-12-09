@@ -56,7 +56,7 @@ export default defineConfig({
                 runes: ({ filename }: { filename?: string }) =>
                     filename && filename.startsWith(path.join(site, 'src')) ? true : undefined,
             },
-            adapter: adapter({ strict: true }),
+            adapter: adapter({ strict: true, fallback: '404.html' }),
             paths: { base, relative: false },
             prerender: {
                 entries: ['*'],
