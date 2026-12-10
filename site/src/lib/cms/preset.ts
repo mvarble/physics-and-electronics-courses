@@ -1,17 +1,19 @@
 // The course's content model, for @mvarble/mesearch-cms.
 //
 // The markdown files stay exactly where they are in the repository, and the
-// site's URLs mirror their paths: `unit-1-thermodynamics/weeks/2026-12-07-week-1.md`
-// is the page `/unit-1-thermodynamics/weeks/2026-12-07-week-1/`, a folder's
+// site's URLs mirror their paths: `unit-1-thermodynamics/hours/hour-03-the-first-law.md`
+// is the page `/unit-1-thermodynamics/hours/hour-03-the-first-law/`, a folder's
 // README.md is the folder's page, and the top README.md is the home page.
 //
 // - The README and `course-plan.md` at the top are the course's own pages.
 // - A unit is a `unit-*/` folder; its README.md is the unit's page.
-// - A week is `unit-*/weeks/*.md`, in the order the file names sort, which is
-//   the order of their start dates.
+// - An hour is `unit-*/hours/*.md`, in the order the file names sort, which is
+//   the order of their numbers: `hour-03-the-first-law.md` is one reading hour,
+//   `hour-01-to-04-charges-and-fields.md` is four that aren't split yet, and
+//   `hour-07-review-of-part-1.md` is the review hour that closes a part.
 // - A classroom section is `unit-*/classroom/*.md`: the running narrative of
-//   the unit, revised after each discussion. A section named like a week page
-//   belongs to that week, and each page links to the other.
+//   the unit, revised after each discussion. A section named like a review
+//   hour belongs to that hour, and each page links to the other.
 // - Any other `unit-*/*.md`, such as the noise lecture, is a page of the unit.
 //
 // `work/` (notes, answers, office-hour records) and `site/` are not content.
@@ -69,8 +71,8 @@ export function coursePreset(options: CoursePresetOptions): Preset {
         if (r == 'course-plan.md') return { kind: 'plan' };
         let m = /^(unit-[^/]+)\/README\.md$/.exec(r);
         if (m) return { kind: 'unit', unit: m[1] };
-        m = /^(unit-[^/]+)\/weeks\/[^/]+\.md$/.exec(r);
-        if (m) return { kind: 'week', unit: m[1] };
+        m = /^(unit-[^/]+)\/hours\/[^/]+\.md$/.exec(r);
+        if (m) return { kind: 'hour', unit: m[1] };
         m = /^(unit-[^/]+)\/classroom\/[^/]+\.md$/.exec(r);
         if (m) return { kind: 'classroom', unit: m[1] };
         m = /^(unit-[^/]+)\/[^/]+\.md$/.exec(r);
@@ -124,13 +126,13 @@ export function coursePreset(options: CoursePresetOptions): Preset {
                     pathname: unitPage.pathname,
                     title: unitPage.title,
                     number: Number(/^unit-(\d+)/.exec(slug)?.[1] ?? 0),
-                    weeks: of('week'),
+                    hours: of('hour'),
                     classroom: of('classroom'),
                     extras: of('extra'),
                 });
-                // Folder links such as `weeks/` and `classroom/` land on the
+                // Folder links such as `hours/` and `classroom/` land on the
                 // unit's lists. The page is backed by the folder, not a file.
-                for (const folder of ['weeks', 'classroom']) {
+                for (const folder of ['hours', 'classroom']) {
                     const folderPath = `${unitPage.pathname}/${folder}`;
                     if (!store.pages.has(folderPath)) {
                         store.addPage({
@@ -157,7 +159,7 @@ export function coursePreset(options: CoursePresetOptions): Preset {
             if (target.startsWith('..')) return undefined;
             const onSite = /\.md$/.test(target) && classify(prefix + target) !== undefined;
             const isWork = target == 'work' || target.startsWith('work/');
-            const isFolderPage = /^unit-[^/]+\/(weeks|classroom)\/?$/.test(target);
+            const isFolderPage = /^unit-[^/]+\/(hours|classroom)\/?$/.test(target);
             const isUnit = /^unit-[^/]+\/?$/.test(target) || target == '.';
             return isWork || (!onSite && !isFolderPage && !isUnit && !/\.md$/.test(target))
                 ? url
@@ -204,8 +206,10 @@ export function coursePreset(options: CoursePresetOptions): Preset {
     };
 }
 
-// What a listing shows for a page: for a week, its question (the paragraph
-// under "The question"); otherwise its first paragraph. Plain text, with math
+// What a listing shows for a page: the first paragraph under its first
+// "The reading" or "The question" heading, which for a reading hour is what to
+// read and for any other hour is its part's question; otherwise its first
+// paragraph. Plain text, with math
 // left as `$...$`, cut at a sentence boundary when it runs long.
 function summaryOf(store: Store, id: string): string {
     type Node = { type: string; value?: string; children?: Node[] };
@@ -216,9 +220,10 @@ function summaryOf(store: Store, id: string): string {
             : n.type == 'inlineMath'
               ? `$${n.value}$`
               : (n.children ?? []).map(textOf).join('');
-    const question = children.findIndex(
-        (n) => n.type == 'heading' && textOf(n).trim() == 'The question',
-    );
+    const lead = ['The reading', 'The question']
+        .map((title) => children.findIndex((n) => n.type == 'heading' && textOf(n).trim() == title))
+        .find((index) => index >= 0);
+    const question = lead ?? -1;
     const after = question >= 0 ? children.slice(question + 1) : children;
     const node = after.find((child) => child.type == 'paragraph');
     if (!node) return '';

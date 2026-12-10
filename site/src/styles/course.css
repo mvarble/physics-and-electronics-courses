@@ -64,7 +64,7 @@
     margin-left: 0;
 }
 
-/* The line under a week's title that points to its classroom section. */
+/* The line under a review hour's title that points to its classroom section. */
 .partner {
     margin: 0.8rem 0 0;
     font: var(--font-size-ui) / 1.5 var(--font-ui);
@@ -90,7 +90,7 @@
     margin-top: 2rem;
 }
 
-.kind-week {
+.kind-hour {
     --kind: var(--concept);
     --kind-soft: var(--concept-soft);
 }

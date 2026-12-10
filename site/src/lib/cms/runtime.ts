@@ -22,12 +22,12 @@ export function bind(snapshot: CourseSnapshot) {
             buildOutline((snapshot.headings[file] ?? []).filter((heading) => heading.depth > 1)),
         headings: (file: string) =>
             (snapshot.headings[file] ?? []).filter((heading) => heading.depth > 1),
-        // The classroom section written for a week, and the week a section is
-        // about: the two share a file name.
-        classroomFor: (week: Page): Page | undefined =>
-            pages[`${week.unit}/classroom/${basename(week.pathname)}`],
-        weekFor: (section: Page): Page | undefined =>
-            pages[`${section.unit}/weeks/${basename(section.pathname)}`],
+        // The classroom section written after a review hour, and the review
+        // hour a section follows: the two share a file name.
+        classroomFor: (hour: Page): Page | undefined =>
+            pages[`${hour.unit}/classroom/${basename(hour.pathname)}`],
+        hourFor: (section: Page): Page | undefined =>
+            pages[`${section.unit}/hours/${basename(section.pathname)}`],
     };
 }
 

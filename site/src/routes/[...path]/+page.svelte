@@ -14,9 +14,9 @@
         {#if !data.folder && data.partner}
             <p class="partner">
                 {#if data.partnerKind == 'classroom'}
-                    After the office hour: <a href={data.partner.url}>this week's classroom section</a>.
+                    After this review hour: <a href={data.partner.url}>its classroom section</a>.
                 {:else}
-                    The reading for this section: <a href={data.partner.url}>{@html data.partner.titleHtml}</a>.
+                    The review hour this section follows: <a href={data.partner.url}>{@html data.partner.titleHtml}</a>.
                 {/if}
             </p>
         {/if}

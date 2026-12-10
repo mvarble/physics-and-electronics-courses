@@ -12,7 +12,7 @@
 
     let { children } = $props();
 
-    configure({ lang: 'en', kinds: { week: 'Week', classroom: 'Classroom', unit: 'Unit' } });
+    configure({ lang: 'en', kinds: { hour: 'Hour', classroom: 'Classroom', unit: 'Unit' } });
 
     // While the dev server runs, an edit to a page refreshes it in place.
     if (import.meta.hot) {

@@ -1,6 +1,6 @@
 import type { Heading } from '@mvarble/mesearch-cms/runtime';
 
-export type PageKind = 'home' | 'plan' | 'unit' | 'week' | 'classroom' | 'extra';
+export type PageKind = 'home' | 'plan' | 'unit' | 'hour' | 'classroom' | 'extra';
 
 // One markdown file of the course, as a page of the site.
 export interface Page {
@@ -25,7 +25,7 @@ export interface Unit {
     title: string;
     number: number;
     // Pathnames, in the order their file names sort.
-    weeks: string[];
+    hours: string[];
     classroom: string[];
     extras: string[];
 }
